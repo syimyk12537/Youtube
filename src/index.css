@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+
+:root {
+  --primary-bg: #0f0f0f;
+  --secondary-bg: #272727;
+  --text-primary: #ffffff;
+  --text-secondary: #aaaaaa;
+  --accent: #ff0000;
+}
+
+body {
+  background-color: var(--primary-bg);
+  color: var(--text-primary);
+  margin: 0;
+  font-family: 'Roboto', sans-serif;
+}
+
+.dark {
+  --primary-bg: #0f0f0f;
+  --secondary-bg: #272727;
+}
+
+.light {
+  --primary-bg: #ffffff;
+  --secondary-bg: #f8f8f8;
+}
+
+/* Кастомные классы */
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1rem;
+}
+
+@media (max-width: 640px) {
+  .video-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sidebar-item {
+  @apply flex items-center space-x-3 p-3 rounded-lg transition-colors hover:bg-gray-800;
+}
+
+.sidebar-item.active {
+  @apply bg-gray-800 text-red-600;
+}
